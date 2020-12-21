@@ -38,3 +38,31 @@ Slots are created in an order which is though to be important when interpreting 
 * Gear Slot [x1] [41] [44] [Player Inventory]
 
 This behavior occurs in `PlayerScreenHandler#<init>`
+
+## Slot Handling
+
+When the mouse is clicked the method `InventoryScreen#onMouseClick` is called, which calls its super (`HandledScreen#onMouseClick`), which calls `ClientPlayerInteractingManager#clickSlot` which executes the following code:
+
+`short s = player.currentScreenHandler.getNextActionId(player.inventory);
+ItemStack itemStack = player.currentScreenHandler.onSlotClick(slotId, clickData, actionType, player);
+this.networkHandler.sendPacket(new ClickSlotC2SPacket(syncId, slotId, clickData, actionType, itemStack, s));
+return itemStack;`
+
+**Breakdown:**
+
+The function `ScreenHandler#getNextActionId` runs on the client and increments the member of type short `actionId` before returning it. This is used for sending a packet later. The next line sets the variable `itemStack` to the result of `ScreenHandler#onSlotClick`, which returns the result of a try except, which is trying to execute the descriptively named `ScreenHandler#method30010`. This method executes several complex behaviors depending on the action type, but is generally used to change the contents of slots. Next the client and server are synchronized and the itemStack is returned.
+
+## Armor Rendering
+
+The rendering of armor is handled in `ArmorFeatureRenderer#render`, this call `ArmorFeatureRenderer#renderArmor` four times, one for each armor slot. These in turn call `LivingEntity#getEquippedSlot` and pass in the specific slot they're looking for. By default this class is uninitialized. `PlayerEntity` initializes the method with:
+
+`if (slot == EquipmentSlot.MAINHAND) {
+            return this.inventory.getMainHandStack();
+        } else if (slot == EquipmentSlot.OFFHAND) {
+            return (ItemStack)this.inventory.offHand.get(0);
+        } else {
+            return slot.getType() == Type.ARMOR ? (ItemStack)this.inventory.armor.get(slot.getEntitySlotId()) : ItemStack.EMPTY;
+        }`
+
+The variable `slot` is of type `EquipmentSlot`, and stack of type `ItemStack`.
+
