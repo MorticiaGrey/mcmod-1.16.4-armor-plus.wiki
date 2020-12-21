@@ -19,8 +19,8 @@ Slots are created in an order which is though to be important when interpreting 
 * Crafting Result Slot [x1] [46] [0] [Crafting Result]
 * Crafting Input Slot [x4] [50] [0-3] [Crafting Input]
 * Equipment Slot [x4] [56] [36-39] [Player Inventory]
-* Inventory Slot [x27] [79] [10-36] [Player Inventory]
-* Hotbar Slot [x9] [85] [1-9] [Player Inventory]
+* Inventory Slot [x27] [79] [9-35] [Player Inventory]
+* Hotbar Slot [x9] [85] [0-8] [Player Inventory]
 * Offhand Slot [x1] [89] [40] [Player Inventory]
 
 ### Slots I'm removing
