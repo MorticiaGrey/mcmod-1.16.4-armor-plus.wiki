@@ -23,6 +23,8 @@ Slots are created in an order which is though to be important when interpreting 
 * Hotbar Slot [x9] [85] [0-8] [Player Inventory]
 * Offhand Slot [x1] [89] [40] [Player Inventory]
 
+[More Detailed Indexes](https://github.com/MorticiaGrey/mcmod-1.16.4-armor-plus/wiki/)
+
 ### Slots I'm removing
 
 * Armor Slots
